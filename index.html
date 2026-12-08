@@ -234,7 +234,7 @@
         <li><b>Pallet nhựa 1200 × 1000 × 150</b> cách tường 0,3 m, bao bố 60 kg đứng 2 × 2 (tối đa 4 bao/pallet), <b>lót túi kín GrainPro</b> trong bao đay. <b>4 pallet · 16 bao = 0,96 tấn (75 % Robusta)</b>: <b style="color:#96241e">ROBUSTA</b> 12 bao — 3 pallet xếp 1 hàng sát tường phòng gas (cách vách 0,3 m), lấy bao từ phía lối giữa; <b style="color:#16683a">ARABICA</b> 4 bao — 1 pallet góc trước-trái, cách R1 0,2 m. Lối giữa rộng 1,35 m; cửa trước và cửa phải (đặt sát vách trước) đều mở thẳng vào lối giữa.</li>
         <li><b>Cách ly + dễ lấy:</b> 2 loại tách riêng, cách nhau 0,2 m: dãy Robusta 3 pallet sát tường phòng gas, Arabica 1 pallet góc trước-trái; lối giữa 1,35 m (xe đẩy + người); hàng bao sát lối lấy trước (FIFO); viền sơn sàn theo màu loại, bảng tên trên vách + thẻ trên từng pallet. Cân bàn đặt ở lối giữa, trước dãy Robusta (cân xong đi thẳng ra cửa phải); máy hút ẩm treo vách trái.</li>
         <li><b>Phễu cấp liệu cà phê</b> (của cụm 30 kg) đặt ngay ngoài cửa phải, trên làn xe sát đầu dốc 1: nhân viên vào kho vác bao ra cửa phải là đổ thẳng vào phễu (đang có 1 bao gác trên mép phễu). Đường ống lên máy 30 kg chưa vẽ.</li>
-        <li><b>Vách + trần:</b> panel phòng sạch 50 mm, bo nhôm chân vách và góc trần (không đọng bụi, dễ lau), sàn epoxy.</li>
+        <li><b>Vách (cập nhật 09/12):</b> vách mặt trước (có cửa) làm bằng <b>tôn sóng mạ kẽm</b>; các vách còn lại panel phòng sạch 50 mm, bo nhôm chân vách (dễ lau), sàn epoxy. <b>Bỏ trần panel</b> — phòng để hở lên mái (đèn, báo khói, máy lạnh vẫn đặt ở độ cao cũ, sẽ treo vào xà gồ khi thi công).</li>
         <li><b>Cửa:</b> 2 cửa lùa phòng sạch 1,4 × 2,2 m — cửa trước (góc phải) nhận bao từ cổng và ra thẳng dốc 1; cửa vách phải 1,15 m thẳng lối giữa, mở ra ngay phễu cấp liệu. Cửa có ô kính quan sát, tay nắm âm (như xưởng mẫu Katinat); rèm PVC trong lòng cửa + quạt cắt gió phía trên để chặn côn trùng, bụi.</li>
         <li><b>Khí hậu:</b> máy lạnh treo tường (vách trái) + máy hút ẩm treo vách trái + nhiệt ẩm kế tự ghi log; đo ẩm hạt khi nhập (mục tiêu 10–12 %). Cửa phải đóng thường xuyên, chỉ mở lúc vác bao ra phễu. Mục tiêu thường dùng cho kho nhân xanh: ≤ 25 °C, ẩm 50–60 %.</li>
         <li><b>Côn trùng:</b> đèn diệt côn trùng UV đặt ngoài phòng cạnh cửa trước (không hút côn trùng vào kho); rèm PVC + quạt cắt gió ở cả 2 cửa.</li>
@@ -1113,9 +1113,15 @@ function vlChu(chu, nen = '#15a34a', mau = '#ffffff', rong = 256, cao = 96) {
   const { x0, x1, y0, y1, cao, day } = PNX, z0 = Z_LD, zt = Z_LD + cao;
   const P = VL_PHONG, G = PHONG_GAS;   // G: phòng gas phía sau → phòng nhân xanh là dải chữ nhật phía trước
   // --- Vách panel: trước (có ô cửa), phải (dừng ở phòng gas), lót trong tường trái + tường sau (dừng ở phòng gas) + 2 mặt lót tường gạch phòng gas
-  tuongNgang(x0, PNX.cua[0], y0, y0 + day, z0, zt, [], n, P.panel);
-  tuongNgang(PNX.cua[1], x1, y0, y0 + day, z0, zt, [], n, P.panel);
-  tuongNgang(PNX.cua[0], PNX.cua[1], y0, y0 + day, z0 + PNX.cuaCao, zt, [], n, P.panel);
+  // Vách mặt trước bằng TÔN sóng (09/12): vật liệu tôn mạ kẽm + sóng đứng cách 0,15 m
+  const ton = new THREE.MeshStandardMaterial({ color: 0xaab3b9, roughness: 0.42, metalness: 0.65 });
+  tuongNgang(x0, PNX.cua[0], y0, y0 + day, z0, zt, [], n, ton);
+  tuongNgang(PNX.cua[1], x1, y0, y0 + day, z0, zt, [], n, ton);
+  tuongNgang(PNX.cua[0], PNX.cua[1], y0, y0 + day, z0 + PNX.cuaCao, zt, [], n, ton);
+  for (let x = x0 + 0.075; x < x1 - 0.05; x += 0.15) {
+    const trongCua = x > PNX.cua[0] - 0.02 && x < PNX.cua[1] + 0.02;
+    hop(x - 0.018, x + 0.018, y0 - 0.012, y0, trongCua ? z0 + PNX.cuaCao : z0, zt, ton, n, kv);
+  }
   const [r0, r1] = PNX.cuaRang;                                  // r1 = G.y0: cửa phải sát tường trước phòng gas
   tuongDoc(x1 - day, x1, y0, r0, z0, phang(zt), [], n, P.panel);
   tuongDoc(x1 - day, x1, r0, r1, z0 + PNX.cuaCao, phang(zt), [], n, P.panel);
@@ -1123,15 +1129,14 @@ function vlChu(chu, nen = '#15a34a', mau = '#ffffff', rong = 256, cao = 96) {
   tuongDoc(x0, x0 + day, y0 + day, G.y0, z0, phang(zt), [], n, P.panel);
   tuongNgang(x0 + day, x1 - day, G.y0 - day, G.y0, z0, zt, [], n, P.panel);        // lót mặt trước tường phòng gas (sau lưng dãy pallet Robusta)
   // Trần panel (la phông) + bo nhôm chân vách / đỉnh vách
-  hop(x0, x1, y0, G.y0, zt, zt + day, P.tran, n);
+  // (09/12) bỏ trần panel phòng nhân xanh — để hở, nhìn thẳng lên mái
   for (const [a, b, c, d] of [[x0 + day, x1 - day, y0 + day, y0 + day + 0.04], [x0 + day, x1 - day, G.y0 - day - 0.04, G.y0 - day],
     [x0 + day, x0 + day + 0.04, y0 + day, G.y0 - day], [x1 - day - 0.04, x1 - day, y0 + day, G.y0 - day]]) {
     hop(a, b, c, d, z0, z0 + 0.06, P.ron, n, kv);          // bo chân vách (dễ lau, không đọng bụi)
     hop(a, b, c, d, zt - 0.06, zt, P.ron, n, kv);           // bo góc trần
   }
   // Khe panel mặt ngoài, khổ 1,0 m
-  for (let x = x0 + 1.0; x < x1 - 0.1; x += 1.0) if (x < PNX.cua[0] - 0.05 || x > PNX.cua[1] + 0.05) hop(x - 0.006, x + 0.006, y0 - 0.002, y0, z0, zt, P.ron, n, kv);
-  for (let y = y0 + 1.0; y < y1 - 0.1; y += 1.0) if (y < r0 - 0.05 || y > r1 + 1.25) hop(x1, x1 + 0.002, y - 0.006, y + 0.006, z0, zt, P.ron, n, kv);
+    for (let y = y0 + 1.0; y < y1 - 0.1; y += 1.0) if (y < r0 - 0.05 || y > r1 + 1.25) hop(x1, x1 + 0.002, y - 0.006, y + 0.006, z0, zt, P.ron, n, kv);
   // --- Cửa lùa phòng sạch 1,4 × 2,2 m (đang mở), ray treo, ô kính, tay nắm âm; rèm PVC chống côn trùng trong lòng cửa
   const [c0, c1] = PNX.cua, ch = PNX.cuaCao;
   hop(c0 - 1.45, c1 + 0.05, y0 - 0.07, y0 - 0.03, z0 + ch + 0.02, z0 + ch + 0.1, P.ron, n);           // ray treo
