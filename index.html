@@ -260,7 +260,7 @@
       <h2>Mặt tiền, mái dù, vách phòng trước</h2>
       <p class="nho">Mặt tiền bỏ tường, thay khung sắt hộp chỉ còn trụ ở mép phải + 1 trụ góc cổng + dầm ngang; mái tôn phòng trước thay bằng <b>mái dù kéo</b> (thanh trượt "Mái dù" ở bảng bên). Vách phòng trước phía lối đi đã bỏ.</p>
       <h2>Quán cà phê (dự kiến)</h2>
-      <p class="nho">Phòng trước + giếng trời và đoạn đầu lối đi: để trống, bố trí sau. Lối đi vẫn chừa làn vàng 1,15 m cho xe ra cổng.</p>
+      <p class="nho">Ý đồ (08/12): <b>2 cây lớn</b> tạo bóng mát, khách ngồi quanh gốc cây (khu bên trái, vị trí ước lượng); <b>quầy bar áp tường phải</b> + <b>bàn bar đảo</b> đặt song song cạnh đó, khách ngồi quanh quầy (khu bên phải). Trong mô hình mới là khối minh hoạ, chưa phải thiết kế; vị trí và kích thước ước lượng theo hình Anh khoanh. Lối đi vẫn chừa làn vàng 1,15 m cho xe ra cổng.</p>
     </section>
     <section>
       <h2>Bố trí thêm (đề xuất)</h2>
@@ -2173,13 +2173,33 @@ const BINH_CC = [
     }
   }).catch((e) => console.warn('Không tải được bình chữa cháy:', e));
 }
-// ---------- KHU QUÁN CÀ PHÊ (để trống, chỉ ghi chú) ----------
+// ---------- KHU QUÁN CÀ PHÊ (ý đồ Thành 08/12: 2 cây lớn tạo bóng mát có khách ngồi quanh · quầy bar áp tường phải + bàn bar đảo song song · khách ngồi quanh quầy; vị trí ƯỚC LƯỢNG theo hình khoanh tay) ----------
 {
   const vlNen = new THREE.MeshStandardMaterial({ color: 0xc8a47a, transparent: true, opacity: 0.18, depthWrite: false });
   hop(XA + C + 0.05, W - T - 0.05, T + 0.05, Y_GAC0 - 0.05, 0.006, 0.01, vlNen, 'phong', K0);
   hop(T + 0.05, 3.25, T + 0.05, 9.55, Z_LD + 0.006, Z_LD + 0.01, vlNen, 'phong', K0);
-  nhan([(XA + C + W - T) / 2, 3.0, 1.2], '☕ Quán cà phê (dự kiến) — để trống, bố trí sau', 'phong', '', 1);
-  nhan([1.7, 5.0, 1.2], '☕ Quán cà phê (dự kiến)', 'phong', '', 2);
+  const go = new THREE.MeshStandardMaterial({ color: 0x8a5a33, roughness: 0.6 }), goSang = new THREE.MeshStandardMaterial({ color: 0xc89a62, roughness: 0.5 });
+  const la = new THREE.MeshStandardMaterial({ color: 0x3f9a4d, roughness: 0.9, transparent: true, opacity: 0.85 }), chau = new THREE.MeshStandardMaterial({ color: 0x6b6f73, roughness: 0.7 });
+  const ghe = (x, y, r = 0.19) => { hop(x - r, x + r, y - r, y + r, 0.62, 0.68, goSang, 'phong', K0); hop(x - 0.03, x + 0.03, y - 0.03, y + 0.03, 0.1, 0.62, chau, 'phong', K0); };
+  // 2 cây lớn (chậu tròn Ø 0,9, thân, tán Ø ~1,8 m) — khách ngồi quanh gốc
+  for (const [x, y] of [[1.4, 1.2], [1.4, 5.2]]) {
+    const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.4, 0.4, 24), chau); ch.position.copy(v3([x, y, Z_LD + 0.2])); them(ch, 'phong', K0);
+    const th = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 2.0, 12), go); th.position.copy(v3([x, y, Z_LD + 1.4])); them(th, 'phong', K0);
+    const tan = new THREE.Mesh(new THREE.SphereGeometry(0.95, 20, 14), la); tan.position.copy(v3([x, y, Z_LD + 2.6])); them(tan, 'phong', K0);
+    for (let i = 0; i < 5; i++) { const g = i / 5 * Math.PI * 2 + 0.4; ghe(x + Math.cos(g) * 1.15, y + Math.sin(g) * 1.15); }   // ghế đẩu quanh gốc cây
+  }
+  // Quầy bar áp tường phải (sâu 0,55 · dài 3,3) + bàn bar đảo song song (0,55 × 2,5), cách quầy 0,9 m làm lối pha chế; ghế đẩu phía ngoài đảo và đầu quầy
+  hop(W - T - 0.55, W - T - 0.05, 0.5, 3.8, 0, 1.02, go, 'phong');
+  hop(W - T - 0.6, W - T - 0.0, 0.45, 3.85, 1.02, 1.06, goSang, 'phong');
+  hop(W - T - 2.0, W - T - 1.45, 0.9, 3.4, 0, 1.02, go, 'phong');
+  hop(W - T - 2.05, W - T - 1.4, 0.85, 3.45, 1.02, 1.06, goSang, 'phong');
+  for (const y of [1.15, 2.15, 3.15]) ghe(W - T - 2.4, y);
+  nhan([W - T - 0.3, 2.15, 1.35], '☕ Quầy bar áp tường phải (dự kiến)', 'phong', '', 1);
+  nhan([W - T - 1.7, 2.15, 1.35], 'Bàn bar đảo song song · khách ngồi quanh', 'phong', '', 2);
+  nhan([1.4, 1.2, 3.8], '🌳 Cây lớn tạo bóng mát · khách ngồi quanh (dự kiến)', 'phong', '', 2);
+  nhan([1.4, 5.2, 3.8], '🌳 Cây lớn tạo bóng mát (dự kiến)', 'phong', '', 3);
+  kichThuoc([W - T - 0.55, 0.3, 1.1], [W - T - 0.05, 0.3, 1.1], 'quầy 0,55', 'phong', 'kt', 4);
+  kichThuoc([W - T - 1.45, 0.3, 1.1], [W - T - 0.55, 0.3, 1.1], 'lối pha chế 0,9', 'phong', 'kt', 4);
 }
 
 // ---------------- Luồng làm việc: ① nhân xanh → ② rang → ③ đóng gói → ④ xuất hàng ----------------
