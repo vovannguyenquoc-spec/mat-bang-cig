@@ -260,7 +260,7 @@
       <h2>Mặt tiền, mái dù, vách phòng trước</h2>
       <p class="nho">Mặt tiền bỏ tường, thay khung sắt hộp chỉ còn trụ ở mép phải + 1 trụ góc cổng + dầm ngang; mái tôn phòng trước thay bằng <b>mái dù kéo</b> (thanh trượt "Mái dù" ở bảng bên). Vách phòng trước phía lối đi đã bỏ.</p>
       <h2>Quán cà phê (dự kiến)</h2>
-      <p class="nho">Ý đồ (08/12): <b>2 cây lớn</b> tạo bóng mát, khách ngồi quanh gốc cây (khu bên trái, vị trí ước lượng); <b>quầy bar áp tường phải</b> + <b>bàn bar đảo</b> đặt song song cạnh đó, khách ngồi quanh quầy (khu bên phải). Trong mô hình mới là khối minh hoạ, chưa phải thiết kế; vị trí và kích thước ước lượng theo hình Anh khoanh. Lối đi vẫn chừa làn vàng 1,15 m cho xe ra cổng.</p>
+      <p class="nho">Ý đồ (08/12): <b>2 cây lớn</b> tạo bóng mát, khách ngồi quanh gốc cây (khu bên trái, vị trí ước lượng); <b>quầy bar áp tường phải</b> + <b>bàn bar đảo</b> đặt song song cạnh đó, khách ngồi quanh quầy (khu bên phải). Trong mô hình mới là khối minh hoạ, chưa phải thiết kế; vị trí và kích thước ước lượng theo hình Anh khoanh. Khu giữa có thêm <b>5 bộ bàn ghế</b> (mỗi bộ 1 bàn 0,7 × 0,7 m + 3 ghế). Lối đi vẫn chừa làn vàng 1,15 m cho xe ra cổng.</p>
     </section>
     <section>
       <h2>Bố trí thêm (đề xuất)</h2>
@@ -2194,6 +2194,18 @@ const BINH_CC = [
   hop(W - T - 2.0, W - T - 1.45, 0.9, 3.4, 0, 1.02, go, 'phong');
   hop(W - T - 2.05, W - T - 1.4, 0.85, 3.45, 1.02, 1.06, goSang, 'phong');
   for (const y of [1.15, 2.15, 3.15]) ghe(W - T - 2.4, y);
+  // 5 bộ bàn ghế (1 bàn 0,7 × 0,7 + 3 ghế/bộ) ở khu giữa, giữa làn xe và bàn bar đảo — vị trí ước lượng theo ô khoanh cam
+  const banGhe = (cx, cy) => {
+    hop(cx - 0.35, cx + 0.35, cy - 0.35, cy + 0.35, 0.72, 0.76, goSang, 'phong', K0);
+    hop(cx - 0.04, cx + 0.04, cy - 0.04, cy + 0.04, 0.0, 0.72, chau, 'phong', K0);
+    for (const ang of [90, 210, 330]) {
+      const a = ang * Math.PI / 180, gx = cx + Math.cos(a) * 0.66, gy = cy + Math.sin(a) * 0.66;
+      hop(gx - 0.2, gx + 0.2, gy - 0.2, gy + 0.2, 0.42, 0.46, go, 'phong', K0);
+      hop(gx - 0.03, gx + 0.03, gy - 0.03, gy + 0.03, 0.0, 0.42, chau, 'phong', K0);
+    }
+  };
+  for (const [x, y] of [[5.7, 1.1], [7.4, 1.1], [5.7, 2.6], [7.4, 2.6], [6.55, 4.1]]) banGhe(x, y);
+  nhan([6.55, 2.0, 1.2], '5 bộ bàn ghế (1 bàn + 3 ghế/bộ, dự kiến)', 'phong', '', 2);
   nhan([W - T - 0.3, 2.15, 1.35], '☕ Quầy bar áp tường phải (dự kiến)', 'phong', '', 1);
   nhan([W - T - 1.7, 2.15, 1.35], 'Bàn bar đảo song song · khách ngồi quanh', 'phong', '', 2);
   nhan([1.4, 1.2, 3.8], '🌳 Cây lớn tạo bóng mát · khách ngồi quanh (dự kiến)', 'phong', '', 2);
