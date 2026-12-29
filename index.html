@@ -245,7 +245,7 @@
       <p class="nho">Nút ◐ → "Phòng nhân xanh" để kéo vách trong suốt, xem hàng bên trong.</p>
       <h2>Văn phòng giám đốc (sàn gác)</h2>
       <ul>
-        <li><b>Bố trí chốt (29/12, KT-01/KT-02):</b> văn phòng đo thực tế <b>6,76 × 4,10 m = 27,7 m²</b>. <b>Bàn họp + nhân viên 1,8 × 0,9 m</b> đặt giữa phòng (6 ghế); <b>bàn giám đốc 1,525 × 0,66 m</b> đặt dọc sát tường trái, giám đốc ngồi nhìn ra bàn họp; <b>tủ hồ sơ 0,89 × 0,47 m</b> lưng sát tường sau (góc sau-phải); <b>màn chiếu 100&quot;</b> chính giữa tường phải, <b>máy chiếu treo trần</b>. <b>Rack 15U</b> góc sau-trái, 2 hộp sàn FB1/FB2, 6 ổ cắm tường, 8 đèn tuýp LED, máy lạnh 18.000 BTU, camera + Wi-Fi, EXIT + 2 đèn sự cố, 2 đầu báo khói, nút ấn + còi, bình CC 4 kg, quạt gió tươi, đầu dò CO.</li>
+        <li><b>Bố trí chốt (29/12, KT-01/KT-02):</b> văn phòng đo thực tế <b>6,76 × 4,10 m = 27,7 m²</b>. <b>Bàn họp + nhân viên 1,8 × 0,9 m</b> đặt giữa phòng (6 ghế); <b>bàn giám đốc 1,525 × 0,66 m</b> đặt dọc sát tường trái, giám đốc ngồi nhìn ra bàn họp; <b>tủ hồ sơ 0,89 × 0,47 m</b> lưng sát tường sau (góc sau-phải); <b>màn chiếu 100&quot;</b> chính giữa tường phải, <b>máy chiếu treo trần</b>. 2 hộp sàn FB1/FB2, 6 ổ cắm tường, 8 đèn tuýp LED, máy lạnh 18.000 BTU, camera + Wi-Fi, EXIT + 2 đèn sự cố, 2 đầu báo khói, nút ấn + còi, bình CC 4 kg, quạt gió tươi, đầu dò CO.</li>
         <li><b>Cửa &amp; kính:</b> cửa vào thông thuỷ <b>0,88 × 1,80 m</b>, cách tường trái 3,22 m, mở vào trong; thang sắt 0,9 m nằm bên phải khi nhìn ra từ trong phòng. Ô kính cố định <b>2,00 × 0,88 m</b>, bậu 0,9 m, cách tường trái 1,10 m, nhìn xuống phòng rang. Bảng bên có ô <b>Văn phòng tầng gác</b> để ẩn / hiện cả tầng.</li>
       </ul>
       <h2>Phòng rang — điện, gas, khí nén, chiếu sáng</h2>
@@ -1673,18 +1673,9 @@ const TACH_DA30 = { x: 9.62, y: 16.6, quay: Math.PI * 1.5 };            // xoay 
     mau.scale.setScalar(s);
     mau.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     for (const [x, y, z, q] of NGUOI) goc(mau.clone(), x, y, z, q);
-    nhan([5.4, 11.0, 2.05], '6 công nhân + giám đốc', n, '', 6);
+    nhan([5.4, 11.0, 2.05], '6 công nhân', n, '', 6);
   }).catch((e) => console.warn('Không tải được mẫu người:', e));
-  // Giám đốc (mẫu "Businessman in a Grey Suit") đứng trên sàn gác sau cửa sổ lùa, nhìn xuống phòng rang (+y)
-  napGLB(new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), 'anh/nguoi-gd.glb').then((g) => {
-    const m = g.scene, b = new THREE.Box3().setFromObject(m);
-    m.scale.setScalar(1.78 / (b.max.y - b.min.y));
-    m.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    m.position.copy(v3([9.5, 11.5, Z_GAC])); m.rotation.y = Math.PI;
-    m.position.y -= b.min.y * m.scale.y;                                    // chân chạm sàn gác
-    NHOM.vpGac.add(m);
-    nhan([9.5, 11.5, Z_GAC + 2.15], 'Giám đốc (trên gác)', 'vpGac', '', 5);
-  }).catch((e) => console.warn('Không tải được mẫu giám đốc:', e));
+  // (29/12: Anh bỏ nhân vật giám đốc đứng trong văn phòng)
 }
 
 // ======================================================================================
@@ -1732,7 +1723,7 @@ function chauCay(x, y, z, nhom, cao = 1.1) {
 
 // ---------- VĂN PHÒNG GIÁM ĐỐC (sàn gác) — 29/12: BỐ TRÍ CHỐT theo KT-01/KT-02 (thông thuỷ 6,76 × 4,10 m) ----------
 // u = cách tường trái, v = cách tường trước (m). Giám đốc (bàn dọc, bên trái) ngồi nhìn ra bàn họp; màn chiếu 100" giữa tường phải;
-// máy chiếu treo trần; tủ hồ sơ lưng quay vào tường sau (góc sau-phải); rack 15U góc sau-trái; hộp sàn FB1/FB2; 8 đèn tuýp; an toàn cháy.
+// máy chiếu treo trần; tủ hồ sơ lưng quay vào tường sau (góc sau-phải); hộp sàn FB1/FB2; 8 đèn tuýp; an toàn cháy.
 {
   const n = 'vpGac', z0 = Z_GAC, XL = VP.xl, YF = VP.yf, XR = VP.xr, YB = VP.yb;
   const U = (u) => XL + u, V = (v) => YF + v;
@@ -1762,15 +1753,7 @@ function chauCay(x, y, z, nhom, cao = 1.1) {
     hop(x0, x1, y0, y0 + 0.012, z0 + 0.02, z0 + 1.93, VL2.go, n, K0);                                    // mặt cánh quay vào phòng
     for (let k = 1; k < 4; k++) hop(x0, x1, y0 - 0.002, y0 + 0.012, z0 + k * 0.49 - 0.008, z0 + k * 0.49 + 0.008, VL2.den, n, K0);
     nhan([(x0 + x1) / 2, y0, z0 + 2.15], 'Tủ hồ sơ 0,89 × 0,47 (lưng sát tường sau)', n, '', 6); }
-  // Rack mạng 15U 0,45 × 0,6 — góc sau-trái, mặt quay vào phòng (+x), chừa 0,9 m trước rack; 2 lỗ Ø60 xuyên sàn
-  { const x0 = XL, x1 = XL + 0.45, y0 = YB - 0.62, y1 = YB - 0.02;
-    hop(x0, x1, y0, y1, z0, z0 + 0.95, VL2.den, n);
-    hop(x1, x1 + 0.012, y0 + 0.03, y1 - 0.03, z0 + 0.04, z0 + 0.9, VL2.inox, n, K0);
-    hop(x1 + 0.012, x1 + 0.02, y0 + 0.1, y1 - 0.1, z0 + 0.6, z0 + 0.82, VL2.manHinh, n, K0);
-    hop(x1 + 0.012, x1 + 0.02, y0 + 0.1, y1 - 0.1, z0 + 0.25, z0 + 0.5, VL2.led, n, K0);
-    for (const dy of [0.2, 0.42]) hop(XL + 0.08, XL + 0.14, YB - 0.62 + dy, YB - 0.56 + dy, z0, z0 + 0.012, VL2.den, n, K0);   // 2 lỗ Ø60
-    hop(x1, x1 + 0.9, y0, y1, z0 + 0.012, z0 + 0.014, VL.vang, n, K0);                                      // vạch chừa 0,9 m
-    nhan([x0 + 0.22, (y0 + y1) / 2, z0 + 1.2], 'Rack mạng 15U · NVR · switch PoE · UPS (chừa 0,9 m phía trước)', n, '', 5); }
+  // (29/12: Anh bỏ rack mạng 15U — góc sau-trái để trống)
   // Màn chiếu 100" (2,21 × 1,25) chính giữa tường phải + máy chiếu treo trần (u 3,5 · v 2,05)
   { const xw = XR, yc = V(2.05);
     hop(xw - 0.03, xw - 0.005, yc - 1.105, yc + 1.105, z0 + 0.9, z0 + 2.15, trangMo, n);
@@ -1781,7 +1764,7 @@ function chauCay(x, y, z, nhom, cao = 1.1) {
     hop(px - 0.012, px + 0.012, yc - 0.012, yc + 0.012, zc - 0.28, zc, VL2.den, n, K0);
     hop(px - 0.15, px + 0.15, yc - 0.12, yc + 0.12, zc - 0.4, zc - 0.28, trangMo, n);
     hop(px + 0.15, px + 0.17, yc - 0.05, yc + 0.05, zc - 0.37, zc - 0.31, VL2.den, n, K0);
-    nhan([px, yc, zc - 0.55], 'Máy chiếu treo trần (bắt vào xà gồ) · máng cáp HDMI/LAN + nguồn từ rack', n, '', 4);
+    nhan([px, yc, zc - 0.55], 'Máy chiếu treo trần (bắt vào xà gồ) · máng cáp HDMI/LAN + nguồn', n, '', 4);
     hop(U(0.45), px + 0.05, YB - 0.07, YB - 0.01, z0 + 2.4, z0 + 2.46, VL2.inox, n, K0);                    // máng cáp dọc tường sau
     for (let y = YB - 0.01; y > yc; y -= 0.2) { const z = maiCao(y) - 0.08; hop(px - 0.04, px + 0.04, y - 0.2, y, z - 0.04, z, VL2.inox, n, K0); }
     hop(px - 0.04, px + 0.04, YB - 0.07, YB - 0.01, z0 + 2.4, maiCao(YB) - 0.08, VL2.inox, n, K0); }
