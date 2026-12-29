@@ -804,7 +804,7 @@ for (const y of Y_COT.slice(1)) {
 // Tường tầng gác phía lối đi: lên tới mái, đỉnh nhọn ở nóc (đầu hồi, ảnh 0313).
 // Dải gạch thông gió gần đầu phía đường (0313), cửa sổ lùi về sau (0296)
 const BO_CS_TRAI_GAC = true;   // Thành 07/12: bỏ cửa sổ 1,0 m trên tường trái văn phòng gác (false = trả lại)
-tuongDoc(XA, XA + C, Y_PT, Y_GAC0, Z_GAC, maiCao, [], 'vpGac');
+// (29/12: Anh bỏ cột/vách xám XA–XA+C phía trước văn phòng, y Y_PT–Y_GAC0, từ sàn gác lên mái)
 tuongDoc(VP.xl - 0.2, VP.xl, Y_GAC0, VP.yb + 0.2, Z_GAC, maiCao, [], 'vpGac');   // 29/12: tường trái văn phòng lùi sang trái 0,46 m
 if (!BO_CS_TRAI_GAC) hop(XA - 0.02, XA + 0.01, 10.6, 11.6, 3.0, 3.9, VL.kinh, 'vpGac', { vien: false });
 for (let hang = 0; hang < 2; hang++) {
