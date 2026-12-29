@@ -847,7 +847,15 @@ if (!BO_TUONG_TRUOC_GAC) {
   // Thành 07/12: dựng lại TƯỜNG dọc cạnh thang (mặt y = Y_GAC0, từ lối đi tới đầu thang) có ô cửa lên gác; phần còn lại giữ lan can
   { const zt = maiCao(Y_GAC0 + T / 2), y1 = Y_GAC0 + T;
     tuongNgang(XA + C, CUA_GAC[0], Y_GAC0, y1, 0, Z_GAC, [], 'tuong');
-    tuongNgang(VP.xl - 0.2, CUA_GAC[0], Y_GAC0, y1, Z_GAC, zt, [], 'tuong');
+    // 29/12: ô kính cố định 2,00 m, bậu 0,87 m, cạnh cửa ra vào (phía thang), nhìn ra cầu thang — Anh ghi chú trên ảnh
+    const KT = { x1: CUA_GAC[0] - 0.15, z0: Z_GAC + 0.87, z1: Z_GAC + 1.87 }; KT.x0 = KT.x1 - 2.0;
+    tuongNgang(VP.xl - 0.2, CUA_GAC[0], Y_GAC0, y1, Z_GAC, zt, [[KT.x0, KT.x1, KT.z0, KT.z1]], 'tuong');
+    { const nhomK = new THREE.MeshStandardMaterial({ color: 0x3a3f44, roughness: 0.35, metalness: 0.7 }), kk = { vien: false, bong: false }, bb = 0.05;
+      const kinhK = new THREE.MeshStandardMaterial({ color: 0xcfe3ee, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.18, depthWrite: false });
+      hop(KT.x0, KT.x1, Y_GAC0, y1, KT.z0 - bb, KT.z0, nhomK, 'vpGac', kk); hop(KT.x0, KT.x1, Y_GAC0, y1, KT.z1, KT.z1 + bb, nhomK, 'vpGac', kk);
+      hop(KT.x0 - bb, KT.x0, Y_GAC0, y1, KT.z0 - bb, KT.z1 + bb, nhomK, 'vpGac', kk); hop(KT.x1, KT.x1 + bb, Y_GAC0, y1, KT.z0 - bb, KT.z1 + bb, nhomK, 'vpGac', kk);
+      hop(KT.x0, KT.x1, Y_GAC0 + 0.04, Y_GAC0 + 0.08, KT.z0, KT.z1, kinhK, 'vpGac', kk);
+      nhan([(KT.x0 + KT.x1) / 2, y1 + 0.1, KT.z1 + 0.3], 'Ô kính cố định 2,00 m (bậu 0,87 m) · nhìn ra cầu thang', 'vpGac', '', 4); }
     tuongNgang(CUA_GAC[0], CUA_GAC[1], Y_GAC0, y1, 0, Z_GAC, [], 'tuong');
     tuongNgang(CUA_GAC[0], CUA_GAC[1], Y_GAC0, y1, Z_GAC + Z_CUA_GAC, zt, [], 'tuong'); }
   tuongNgang(CUA_GAC[1], W - T, Y_GAC0, Y_GAC0 + T, 0, Z_GAC, [], 'tuong');   // Thành 07/12: lấp ô cửa phía toilet -> phòng rang (tầng trệt) thành tường
