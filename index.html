@@ -1754,6 +1754,14 @@ function chauCay(x, y, z, nhom, cao = 1.1) {
     for (let k = 1; k < 4; k++) hop(x0, x1, y0 - 0.002, y0 + 0.012, z0 + k * 0.49 - 0.008, z0 + k * 0.49 + 0.008, VL2.den, n, K0);
     nhan([(x0 + x1) / 2, y0, z0 + 2.15], 'Tủ hồ sơ 0,89 × 0,47 (lưng sát tường sau)', n, '', 6); }
   // (29/12: Anh bỏ rack mạng 15U — góc sau-trái để trống)
+  // C2. tủ hồ sơ thứ 2 0,89 × 0,47 × 1,95 — góc sau-trái (chỗ rack cũ), lưng sát tường sau, mặt cánh quay vào phòng
+  { const x0 = XL, x1 = XL + 0.89, y0 = YB - 0.47, y1 = YB;
+    hop(x0, x1, y0, y1, z0, z0 + 1.95, VL2.goSang, n);
+    hop(x0, x1, y0, y0 + 0.012, z0 + 0.02, z0 + 1.93, VL2.go, n, K0);
+    for (let k = 1; k < 4; k++) hop(x0, x1, y0 - 0.002, y0 + 0.012, z0 + k * 0.49 - 0.008, z0 + k * 0.49 + 0.008, VL2.den, n, K0);
+    nhan([(x0 + x1) / 2, y0, z0 + 2.15], 'Tủ hồ sơ thứ 2 0,89 × 0,47 (lưng sát tường sau)', n, '', 6);
+    hop(U(1.05) - 0.04, U(1.05) + 0.04, YB - 0.014, YB, z0 + 0.96, z0 + 1.04, doV, n, K0);                 // ổ 16 A dự phòng (ấm / tủ lạnh mini) h 1,0 m
+    nhan([U(1.05), YB - 0.1, z0 + 1.25], 'Ổ 16 A dự phòng (ấm / tủ lạnh mini)', n, '', 6); }
   // Màn chiếu 100" (2,21 × 1,25) chính giữa tường phải + máy chiếu treo trần (u 3,5 · v 2,05)
   { const xw = XR, yc = V(2.05);
     hop(xw - 0.03, xw - 0.005, yc - 1.105, yc + 1.105, z0 + 0.9, z0 + 2.15, trangMo, n);
@@ -1811,6 +1819,15 @@ function chauCay(x, y, z, nhom, cao = 1.1) {
     nhan([U(3.4), YB - 0.1, z0 + 2.6], 'Camera PoE (nhìn ra cửa + bàn họp) · AP Wi-Fi trần', n, '', 6); }
   nhan([U(5.5), YF + 0.05, z0 + 2.5], 'Nút ấn · còi · bình CC · công tắc · quạt gió tươi (tường trước)', n, '', 6);
   nhan([U(3.38), V(3.2), z0 + 0.05], 'Văn phòng 6,76 × 4,10 m = 27,7 m² · bố trí chốt 29/12 (KT-01 / KT-02)', n, '', 4);
+}
+
+// 29/12: TỦ MẠNG treo tường TẦNG TRỆT (NVR + switch PoE + UPS), cạnh DB-VP, dưới sàn gác, lối WC — Anh bỏ rack văn phòng
+{
+  const n = 'phong', xm = 10.55, ym = 13.6;
+  hop(xm - 0.3, xm + 0.3, ym - 0.2, ym + 0.05, 1.2, 1.8, VL2.den, n);
+  hop(xm - 0.28, xm + 0.28, ym - 0.205, ym - 0.2, 1.25, 1.75, VL2.inox, n, K0);
+  hop(xm - 0.2, xm + 0.2, ym - 0.21, ym - 0.205, 1.45, 1.65, VL2.manHinh, n, K0);
+  nhan([xm, ym - 0.3, 1.95], 'Tủ mạng (NVR · switch PoE · UPS) — tầng trệt, cạnh DB-VP', n, '', 5);
 }
 
 // ---------- PHÒNG RANG: tủ điện tổng, máy nén khí, đường gas + van, đèn sự cố + EXIT, đèn thả ----------
