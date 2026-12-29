@@ -223,7 +223,7 @@
         <li><b>Thùng chứa cà rang Rubbermaid BRUTE 53 L</b> (FG9S3000, 708 × 419 × 272 có nắp; trắng = Arabica, xám = Robusta): phòng rang 2 thùng trước 2 máy tách đá, phòng đóng gói 2 thùng tầng dưới bàn + <b>kho cà rang thành phẩm 16 thùng chồng 4 tầng</b> (2 × 2 chồng dưới gác sát tường phải, ngoài phòng đóng gói, vạch vàng khoanh khu, cao 1,09 m) ≈ 320 kg → tổng 20 thùng ≈ 400 kg cà rang (tính 0,38 kg/L ≈ 20 kg/thùng).</li>
         <li><b>Thiết bị:</b> 2 cân đếm JCQ trên bàn đóng gói; cân bàn DI-28SS 200 kg ở kho nhân xanh; 1 xe đẩy Phong Thạnh XTB-100D (sàn 700 × 450) đỗ góc trước phải phòng rang, ngoài lối làm việc.</li>
         <li><b>Nhân sự:</b> 6 công nhân (quần yếm xanh, cao 1,78 m) — 3 đóng gói, 2 rang, 1 nhân xanh — và giám đốc (vest xám) trên gác.</li>
-        <li><b>Cầu thang sắt</b> rộng 0,8 m chạy dọc tường trước tầng gác trong giếng trời: 13 bậc cao 17,7 cm, mặt bậc 25 cm, 2 dầm thép chữ C, bậc tấm thép chống trượt, bên hở xây vách tường tới chiếu nghỉ rồi rẽ vào cửa 0,8 × 2,1 m trên tường trước gác; gầm thang để trống chứa dụng cụ. Sàn gác liền một tấm (không còn ô thang gỗ).</li>
+        <li><b>Cầu thang sắt</b> rộng 0,9 m chạy dọc tường trước tầng gác trong giếng trời: 13 bậc cao 17,7 cm, mặt bậc 25 cm, 2 dầm thép chữ C, bậc tấm thép chống trượt, bên hở xây vách tường tới chiếu nghỉ rồi rẽ vào cửa 0,9 × 2,1 m trên tường trước gác; gầm thang để trống chứa dụng cụ. Sàn gác liền một tấm (không còn ô thang gỗ).</li>
         <li><b>Lối đi WC</b> rộng 1,2 m xuyên dưới gác, sát tường phải (cạnh kho cà rang thành phẩm, chừa thông thoáng): phòng rang → cửa WC xanh. 3 đèn LED ốp trần. Qua dầm thấp 1,87 m ở 2 đầu lối.</li>
       </ul>
     </section>
@@ -324,8 +324,8 @@ const DOC_XE = [[13.9, 15.4], [18.0, 19.5]]; // 2 dốc xe nâng từ lối đi 
 const CUA_XUAT_DG = [12.66, 13.66];            // cửa xuất hàng phòng đóng gói ra lối đi (khoảng y) — có dốc nhỏ
 const Y_TUONG_SAU = L - T;        // mặt trong tường sau
 const Y_NOC = Y_COT[1] + C / 2;   // nóc mái đặt trên trục cột thứ 2 *
-// Mặt cắt mái theo y: [y, cao]. 5,1 nóc (ảnh 0313), 4,8 mép sau gác + 4,3 tường sau (ảnh 0308)
-const MAI = [[Y_PT, MAT_TIEN], [Y_NOC, 5.1], [Y_GAC_SAU, 4.8], [Y_TUONG_SAU, 4.3]];
+// Mặt cắt mái theo y: [y, cao]. 5,5 nóc, 5,1 mép sau gác (đo thực tế 24/12: 3,2 / 2,8 m trên sàn gác) + 4,3 tường sau (ảnh 0308)
+const MAI = [[Y_PT, MAT_TIEN], [Y_NOC, 5.5], [Y_GAC_SAU, 5.1], [Y_TUONG_SAU, 4.3]];   // 24/12: Anh đo thực tế — trần văn phòng gác cao 3,2 m (trước) → 2,8 m (sau) so với sàn gác
 function maiCao(y) {
   if (y <= MAI[0][0]) return MAT_TIEN;
   for (let i = 1; i < MAI.length; i++) {
@@ -350,8 +350,8 @@ const SO_DO = [
   ['Cột giữa → tường phải', 2.2, W - T - X_GIUA - C, '0305'],
   ['Cao thông thuỷ dưới sàn gác', 2.1, Z_DAY_SAN, '0303'],
   ['Cao dưới dầm', 1.87, Z_DAY_DAM, '0301'],
-  ['Cao nóc mái (tường gác đầu hồi)', 5.1, maiCao(Y_NOC), '0313'],
-  ['Cao mái tại mép sau khối gác', 4.8, maiCao(Y_GAC_SAU), '0308'],
+  ['Cao nóc mái (tường gác đầu hồi)', 5.5, maiCao(Y_NOC), 'đo 24/12'],
+  ['Cao mái tại mép sau khối gác', 5.1, maiCao(Y_GAC_SAU), 'đo 24/12'],
   ['Cao mái tại tường sau', 4.3, maiCao(Y_TUONG_SAU), '0308'],
 ];
 const DOI_CHIEU = [
@@ -370,7 +370,7 @@ const DOI_CHIEU = [
 ];
 const GIA_DINH = [
   'Tường bao dày 0,1 m (suy từ việc các số đo khép đúng), cột 0,2 × 0,2 m, sàn gác dày 0,2 m (mặt sàn gác 2,3 m).',
-  'Nóc mái đặt trên trục cột thứ 2 (cách mặt tiền 9,6 m) để ba số 5,1 / 4,8 / 4,3 nằm trên một dốc. Ảnh 0313 cho thấy đỉnh đầu hồi có thể gần mặt tiền hơn (khoảng 7,5 m) — cần đo lại. Đầu mái giáp trần ván ép cao 3,9 m.',
+  'Nóc mái đặt trên trục cột thứ 2 (cách mặt tiền 9,6 m) để ba số 5,5 / 5,1 / 4,3 nằm trên một dốc. Ảnh 0313 cho thấy đỉnh đầu hồi có thể gần mặt tiền hơn (khoảng 7,5 m) — cần đo lại. Đầu mái giáp trần ván ép cao 3,9 m.',
   'Khu trước: trần ván ép cao 3,5 m, mặt tiền và mái trước 3,9 m, cổng 3,2 m. Chưa đo.',
   'Vị trí cửa đi, cửa sổ phòng trước và cửa xanh dưới gác: ước theo ảnh 0297, 0304.',
   'Cầu thang sắt: vị trí theo chủ nhà (dựa tường phải, khoang giữa cột 2 và cột 3); cỡ ước rộng 0,85 m, dài 1,9 m, chân phía đường.',
@@ -815,7 +815,7 @@ for (let hang = 0; hang < 2; hang++) {
 const BO_CS_GD = false;   // Thành 07/12: true = bỏ cửa sổ lùa 3,4 m tường sau văn phòng gác (đã phục hồi lại theo ý Thành)
 const CS_GD = { x0: 5.3, x1: 8.7, z0: Z_GAC + 0.8, z1: Z_GAC + 1.8 };
 tuongNgang(XA + C, W - T, Y_COT[2], Y_GAC_SAU, Z_GAC, maiCao(Y_GAC_SAU), [[9.9, 10.7, 3.1, 3.9], ...(BO_CS_GD ? [] : [[CS_GD.x0, CS_GD.x1, CS_GD.z0, CS_GD.z1]])], 'vpGac');
-hop(9.9, 10.7, Y_GAC_SAU - 0.01, Y_GAC_SAU + 0.02, 3.1, 3.9, VL.kinh, 'vpGac', { vien: false });
+hop(9.9, 10.7, Y_GAC_SAU - 0.01, Y_GAC_SAU + 0.02, 3.1, 3.9, VL.kinh, 'vpGac', { vien: false });   // 24/12: kính cố định (không mở)
 if (!BO_CS_GD) {
   const { x0, x1, z0, z1 } = CS_GD, nhom = new THREE.MeshStandardMaterial({ color: 0x3a3f44, roughness: 0.35, metalness: 0.7 });
   const y0 = Y_COT[2], y1 = Y_GAC_SAU, k = { vien: false, bong: false }, b = 0.05;
@@ -823,17 +823,14 @@ if (!BO_CS_GD) {
   hop(x0, x1, y0, y1, z0 - b, z0, nhom, 'vpGac', k); hop(x0, x1, y0, y1, z1, z1 + b, nhom, 'vpGac', k);          // khung bao dưới / trên
   hop(x0 - b, x0, y0, y1, z0 - b, z1 + b, nhom, 'vpGac', k); hop(x1, x1 + b, y0, y1, z0 - b, z1 + b, nhom, 'vpGac', k);
   hop(x0, x1, y1, y1 + 0.18, z0 - b - 0.03, z0 - b, nhom, 'vpGac', k);                                         // bậu ngoài
-  // 2 cánh lùa trên 2 ray (ray ngoài / ray trong), chồng nhau 0,1 m ở giữa
+  // 24/12 (Kaizen V2): KÍNH CỐ ĐỊNH 3,4 × 1,0 m (thay cửa lùa) — chặn khói / bụi vỏ lụa / ồn từ phòng rang, vẫn nhìn xuống xưởng
   const xm = (x0 + x1) / 2;
-  for (const [a, c, ya] of [[x0, xm + 0.05, y1 - 0.07], [xm - 0.05, x1, y1 - 0.13]]) {
-    hop(a, c, ya - 0.025, ya + 0.025, z0, z0 + 0.04, nhom, 'vpGac', k); hop(a, c, ya - 0.025, ya + 0.025, z1 - 0.04, z1, nhom, 'vpGac', k);
-    hop(a, a + 0.04, ya - 0.025, ya + 0.025, z0, z1, nhom, 'vpGac', k); hop(c - 0.04, c, ya - 0.025, ya + 0.025, z0, z1, nhom, 'vpGac', k);
-    hop(a + 0.04, c - 0.04, ya - 0.004, ya + 0.004, z0 + 0.04, z1 - 0.04, kinhTrong, 'vpGac', k);
-  }
-  nhan([xm, y1 + 0.1, z1 + 0.3], 'Cửa sổ lùa 2 cánh 3,4 × 1,0 m · nhìn xuống phòng rang', 'vpGac', '', 4);
+  hop(x0, x1, y1 - 0.12, y1 - 0.08, z0, z1, kinhTrong, 'vpGac', k);                                              // tấm kính cường lực 10 mm liền 1 tấm
+  hop(x0, x1, y1 - 0.14, y1 - 0.06, z0, z0 + 0.03, nhom, 'vpGac', k); hop(x0, x1, y1 - 0.14, y1 - 0.06, z1 - 0.03, z1, nhom, 'vpGac', k);   // nẹp giữ kính trên / dưới
+  nhan([xm, y1 + 0.1, z1 + 0.3], 'Kính cố định 3,4 × 1,0 m · nhìn xuống phòng rang (không mở)', 'vpGac', '', 4);
 }
 // Thành 07/12: cửa vào tầng gác 0,8 × 2,1 m ngay đầu thang mới (thang dọc theo tường này, trong giếng trời)
-const CUA_GAC = [X_GIUA - 0.9, X_GIUA - 0.1], Z_CUA_GAC = 2.1;
+const CUA_GAC = [X_GIUA - 0.9, X_GIUA], Z_CUA_GAC = 2.1;   // 24/12: cửa rộng 0,9 m (đo thực tế)
 const BO_TUONG_TRUOC_GAC = true;   // Thành 07/12: bỏ tường trước tầng gác (đặt false để trả lại tường + cửa 0,8 × 2,1 m)
 if (!BO_TUONG_TRUOC_GAC) {
   const zt = maiCao(Y_GAC0 + T / 2);
@@ -862,7 +859,7 @@ if (!BO_TUONG_TRUOC_GAC) {
 // Dựng vách phía lối đi (mặt x = XA, nối tường phòng trước tới tấm alu thang) + cửa lùa 1,0 × 2,0 m ở đầu phía cổng (bên phải khi nhìn từ lối đi vào)
 const CO_VACH_LUA = true;
 if (CO_VACH_LUA) {
-  const ya = Y_PT + T, yb = Y_GAC0 - 0.86, c0 = ya + 0.05, c1 = c0 + 1.0, xv0 = XA, xv1 = XA + C, K = { vien: false };
+  const ya = Y_PT + T, yb = Y_GAC0 - 0.96, c0 = ya + 0.05, c1 = c0 + 1.0, xv0 = XA, xv1 = XA + C, K = { vien: false };
   tuongDoc(xv0, xv1, ya, c0, 0, maiCao, [], 'tuong');
   tuongDoc(xv0, xv1, c1, yb, 0, maiCao, [], 'tuong');
   tuongDoc(xv0, xv1, c0, c1, 2.0, maiCao, [], 'tuong');
@@ -1224,10 +1221,10 @@ function vlChu(chu, nen = '#15a34a', mau = '#ffffff', rong = 256, cao = 96) {
 }
 // CẦU THANG MỚI (Thành 07/12): THANG SẮT rộng 0,8 m, chạy dọc tường trước tầng gác trong giếng trời, chân thang sát lối mở từ lối đi.
 // 13 bậc (cao Z_GAC/13, mặt 0,25): 2 dầm thép chữ C, bậc tấm thép chống trượt, KHÔNG có cổ bậc; phía dưới để trống làm chỗ để dụng cụ.
-// Bên hở (-y) xây vách tường tới chiếu nghỉ (bậc chờ) 0,8 × 0,8 ngang sàn gác, rồi rẽ vào cửa 0,8 × 2,1 m trên tường trước gác.
+// Bên hở (-y) xây vách tường tới chiếu nghỉ (bậc chờ) 0,9 × 0,9 ngang sàn gác, rồi rẽ vào cửa 0,9 × 2,1 m trên tường trước gác.
 {
-  const n = 'gac', K = { vien: false }, rong = 0.8, mat = 0.25, so = 13, cot = Z_GAC / so;
-  const ys1 = Y_GAC0, ys0 = Y_GAC0 - rong, xs = XA + C, xl0 = xs + (so - 1) * mat, xl1 = X_GIUA - 0.1;
+  const n = 'gac', K = { vien: false }, rong = 0.9, mat = 0.25, so = 13, cot = Z_GAC / so;
+  const ys1 = Y_GAC0, ys0 = Y_GAC0 - rong, xs = XA + C, xl0 = xs + (so - 1) * mat, xl1 = X_GIUA;
   const thep = new THREE.MeshStandardMaterial({ color: 0x3a3f44, roughness: 0.45, metalness: 0.65 });
   const tam = new THREE.MeshStandardMaterial({ color: 0x8a9096, roughness: 0.5, metalness: 0.7 });
   const dai = Math.hypot(xl0 - xs, (so - 1) * cot), gocN = Math.atan2((so - 1) * cot, xl0 - xs);
@@ -1273,9 +1270,9 @@ function vlChu(chu, nen = '#15a34a', mau = '#ffffff', rong = 256, cao = 96) {
   const yw = ys1 - 0.04, zr = 0.9;
   ong([xs, yw, zr + cot], [xl0, yw, zr + Z_GAC]);   // 07/12: bỏ tay vịn dọc chiếu nghỉ (chắn ô cửa lên gác)
   for (let k = 0; k < so - 1; k += 3) { const a = xs + k * mat + mat / 2, z = (k + 1) * cot; hop(a - 0.015, a + 0.015, yw - 0.015, yw + 0.015, z, z + zr, thep, n, K); }
-  nhan([xs + 1.5, ys0 - 0.1, 2.3], `Thang sắt lên gác · rộng 0,8 m · ${so} bậc × ${fmt(cot * 100, 1)} cm · vách khung sắt ốp alu · gầm thang để trống`, n, '', 3);
+  nhan([xs + 1.5, ys0 - 0.1, 2.3], `Thang sắt lên gác · rộng 0,9 m · ${so} bậc × ${fmt(cot * 100, 1)} cm · vách khung sắt ốp alu · gầm thang để trống`, n, '', 3);
   nhan([xs + 0.9, (ys0 + ys1) / 2, 0.45], 'Gầm thang để dụng cụ', n, '', 5);
-  nhan([(CUA_GAC[0] + CUA_GAC[1]) / 2, Y_GAC0 + T + 0.1, Z_GAC + Z_CUA_GAC + 0.2], 'Cửa vào tầng gác 0,8 × 2,1 m', n, '', 3);
+  nhan([(CUA_GAC[0] + CUA_GAC[1]) / 2, Y_GAC0 + T + 0.1, Z_GAC + Z_CUA_GAC + 0.2], 'Cửa vào tầng gác 0,9 × 2,1 m', n, '', 3);
   kichThuoc([xs, ys0 - 0.2, 0.02], [xl1, ys0 - 0.2, 0.02], `${fmt(xl1 - xs)} m dọc thang`, n, 'kt', 4);
 }
 // Vách che gầm thang phía phòng rang (tủ điện tổng đứng sát vách này)
@@ -1766,13 +1763,23 @@ function chauCay(x, y, z, nhom, cao = 1.1) {
   gheVP(5.3, 10.8, z0, Math.PI / 2, n, 0.75);                                                                // ghế giám đốc (tựa cao), lưng sát tường trái
   gheVP(7.1, 10.4, z0, -Math.PI / 2, n, 0.4, VL2.goSang); gheVP(7.1, 11.2, z0, -Math.PI / 2, n, 0.4, VL2.goSang);   // 2 ghế khách
   // Tủ hồ sơ cao ở các góc (cửa sổ tường trái chỉ y 10,6–11,6 nên tủ né ra)
-  for (const [a, b, c, d] of [[4.82, 5.27, 9.62, 10.4], [4.82, 5.27, 11.75, 13.5]]) {
+  for (const [a, b, c, d] of [[4.82, 5.27, 9.62, 10.4]]) {   // 24/12 (V6): bỏ tủ cao góc sau-trái, nhường chỗ rack
     hop(a, b, c, d, z0, z0 + 1.95, VL2.goSang, n);
     hop(a, b, c, d, z0 + 1.95, z0 + 1.98, VL2.da, n, K0);
     for (let k = 1; k < 4; k++) hop(a, b, c, d, z0 + k * 0.49 - 0.008, z0 + k * 0.49 + 0.008, VL2.go, n, K0);
   }
   nhan([4.95, 10.0, z0 + 2.2], 'Tủ hồ sơ cao (góc)', n, '', 6);
-  nhan([4.95, 12.6, z0 + 2.2], 'Tủ hồ sơ cao (góc)', n, '', 7);
+  // 24/12 (Kaizen V6): rack mạng 15U đứng sàn ở góc sau-trái + tủ thấp 0,75 m dưới cửa sổ (kiêm bàn máy in)
+  hop(4.82, 5.27, 12.9, 13.5, z0, z0 + 0.9, VL2.den, n);
+  hop(5.265, 5.28, 12.93, 13.47, z0 + 0.04, z0 + 0.86, VL2.inox, n, K0);                                   // cánh tủ kính khoá
+  hop(5.275, 5.285, 13.0, 13.4, z0 + 0.6, z0 + 0.8, VL2.manHinh, n, K0);                                   // NVR / switch (đèn trạng thái)
+  hop(5.275, 5.285, 13.0, 13.4, z0 + 0.25, z0 + 0.5, VL2.led, n, K0);                                     // UPS
+  hop(4.82, 5.27, 13.0, 13.4, z0 + 0.9, z0 + 0.92, VL2.inox, n, K0);                                      // nắp thông gió
+  nhan([5.05, 13.2, z0 + 1.15], 'Rack mạng 15U + NVR + UPS (có khoá, thông gió)', n, '', 5);
+  hop(5.4, 7.0, 13.05, 13.5, z0, z0 + 0.75, VL2.goSang, n);                                                // tủ thấp 0,75 m dưới cửa sổ
+  hop(5.4, 7.0, 13.05, 13.5, z0 + 0.75, z0 + 0.77, VL2.go, n, K0);
+  hop(5.8, 6.3, 13.15, 13.42, z0 + 0.77, z0 + 0.95, VL2.trang, n, K0);                                    // máy in A4
+  nhan([6.2, 13.25, z0 + 1.1], 'Tủ thấp 0,75 m + máy in (không chắn cửa sổ, bậu 0,8 m)', n, '', 6);
   // (07/12: đã bỏ bàn họp / tiếp khách tròn; khu cửa sổ sau để thoáng)
   // Thành 07/12: bảng trắng 1,7 m + máy lạnh trên tường phải (mặt trong x = W - T), quay vào văn phòng
   const xw = W - T;
@@ -2306,8 +2313,8 @@ nhan([0, 0, 0.35], 'O (0,0)', 'kt', 'kt', 1);
 // ---------------- CHIỀU CAO (đứng ngoài 2 bên + trong nhà) ----------------
 for (const x of [-0.45, W + 0.45]) {
   kichThuoc([x, 0.2, 0], [x, 0.2, MAT_TIEN], 'mặt tiền 3,9 *', 'cao', 'kt cao gd', 4);
-  kichThuoc([x, Y_NOC, 0], [x, Y_NOC, maiCao(Y_NOC)], 'nóc 5,1', 'cao', 'kt cao', 2);
-  kichThuoc([x, Y_GAC_SAU, 0], [x, Y_GAC_SAU, maiCao(Y_GAC_SAU)], 'mái 4,8', 'cao', 'kt cao', 2);
+  kichThuoc([x, Y_NOC, 0], [x, Y_NOC, maiCao(Y_NOC)], 'nóc 5,5', 'cao', 'kt cao', 2);
+  kichThuoc([x, Y_GAC_SAU, 0], [x, Y_GAC_SAU, maiCao(Y_GAC_SAU)], 'mái 5,1', 'cao', 'kt cao', 2);
   kichThuoc([x, L - 0.2, 0], [x, L - 0.2, maiCao(L - T)], 'mái 4,3', 'cao', 'kt cao', 2);
 }
 kichThuoc([6.2, 11.2, 0], [6.2, 11.2, Z_DAY_SAN], 'thông thuỷ 2,1', 'cao', 'kt cao', 3);
@@ -2328,9 +2335,9 @@ kichThuoc([W - 0.6, 2.7, 0], [W - 0.6, 2.7, TRAN], 'trần 3,5 *', 'cao', 'kt ca
   dung(10.6, Z_DAY_SAN, Z_GAC, '', 'kt cao', 3);
   dung(12.6, 0, Z_GAC, 'mặt sàn gác 2,3 *', 'kt cao gd', 3);
   dung(Y_COT[2] + C / 2, 0, Z_DAY_DAM, 'dưới dầm 1,87');
-  dung(Y_NOC, Z_GAC, maiCao(Y_NOC), 'gác → nóc 2,8');
-  dung(Y_NOC - 0.25, 0, maiCao(Y_NOC), 'nóc 5,1', 'kt cao', 1);
-  dung(Y_GAC_SAU + 0.15, 0, maiCao(Y_GAC_SAU + 0.15), 'mái 4,8');
+  dung(Y_NOC, Z_GAC, maiCao(Y_NOC), 'gác → nóc 3,2');
+  dung(Y_NOC - 0.25, 0, maiCao(Y_NOC), 'nóc 5,5', 'kt cao', 1);
+  dung(Y_GAC_SAU + 0.15, 0, maiCao(Y_GAC_SAU + 0.15), 'mái 5,1');
   dung(L + 0.4, 0, maiCao(L - T), 'tường sau 4,3');
   dung(11.8, Z_GAC, maiCao(11.8), `gác → mái ${fmt(maiCao(11.8) - Z_GAC)}`, 'kt cao', 3);
   nhan([x, -2.2, 0.4], 'ĐƯỜNG →', n, 'khu', 1);
